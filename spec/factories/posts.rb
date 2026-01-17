@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :post do
-    user { nil }
-    title { "MyString" }
-    body { "MyText" }
-    ip { "MyString" }
+    association :user
+    sequence(:title) { |n| "Title #{n}" }
+    body { "Body" }
+    sequence(:ip) { |n| "10.0.0.#{(n % 50) + 1}" }
   end
 end
